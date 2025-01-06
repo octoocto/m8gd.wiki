@@ -34,7 +34,7 @@ signal theme_changed(colors: PackedColorArray, is_complete: bool)
 ```gdscript
 signal font_changed(hardware: String, font: String)
 ```
-> Emitted when the font on the M8 changes.
+> Emitted when the font on the M8 changes. This is also emitted once after the M8 is first connected.
 >
 > `hardware` is the physical model of the M8 and will be one of: `["headless", "beta", "model_01", "model_02"]`.
 >
@@ -44,7 +44,7 @@ signal font_changed(hardware: String, font: String)
 
 ## Device
 
-Methods that find/connect to/disconnect from M8 devices.
+General M8 devices methods.
 
 ```gdscript
 static m8gd.list_devices() -> Array[String]
@@ -67,6 +67,10 @@ m8gd.disconnect() -> void
 m8gd.is_connected() -> bool
 ```
 > Returns true if there is an M8 connected.
+
+```gdscript
+m8gd.
+```
 
 ## Input
 
