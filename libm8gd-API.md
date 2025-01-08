@@ -32,13 +32,9 @@ signal theme_changed(colors: PackedColorArray, is_complete: bool)
 > For cases (2) and (3), `is_complete` is true. `colors` is an array of 13 colors in the order as they appear on the theme screen.
 
 ```gdscript
-signal font_changed(hardware: String, font: String)
+signal font_changed(font: M8Font)
 ```
-> Emitted when the font on the M8 changes. This is also emitted once after the M8 is first connected.
->
-> `hardware` is the physical model of the M8 and will be one of: `["headless", "beta", "model_01", "model_02"]`.
->
-> `font` is the name of the font that is now being used and will be one of: `["normal", "big", "bold", "huge"]`.
+> Emitted when the font on the M8 changes. This is also emitted once when the M8 is first connected.
 
 # Methods
 
@@ -67,10 +63,6 @@ m8gd.disconnect() -> void
 m8gd.is_connected() -> bool
 ```
 > Returns true if there is an M8 connected.
-
-```gdscript
-m8gd.
-```
 
 ## Input
 
@@ -110,10 +102,30 @@ m8gd.set_key_state(keybits: int) -> void
 ```gdscript
 m8gd.send_keyjazz(note, velocity) -> void
 ```
+> Send the M8 a keyjazz signal. This will play the note `note` at velocity `velocity`, where Note 0 is C-1
+>
+> Note 1: Notes 0-27 control the M8's keys/mutes/solos.
+>
+> Note 2: Note 255 @ Velocity 0 sends a note OFF. 
 
 ## Display
 
-Methods that control the M8's display.
+Methods related to the M8's display.
+
+```gdscript
+m8gd.get_display() -> ImageTexture
+```
+> Returns the texture containing the M8's display
+
+```gdscript
+m8gd.get_pixel(x: int, y: int) -> Color
+```
+> Get the color of a specific pixel on the M8's display.
+
+```gdscript
+m8gd.set_display_background_alpha(float alpha) -> void
+```
+> Set the background alpha of the M8's display returned by `m8gd.get_texture()`.
 
 ```gdscript
 m8gd.get_theme_colors() -> PackedColorArray
@@ -123,3 +135,20 @@ m8gd.get_theme_colors() -> PackedColorArray
 ```gdscript
 m8gd.set_theme_color(index: int, color: Color) -> void
 ```
+> Set one of the M8's theme colors directly for index `index`.
+>
+> The indices are in the order as they appear in the M8's theme settings screen. For example, index 0 is background color.
+
+```gdscript
+m8gd.load_font(font: M8Font, bitmap: BitMap) -> void
+```
+> Assign a font spritesheet to a specific font. When the M8 font changes, it will use the assigned spritesheet.
+
+## Misc
+
+Other misc and debug methods.
+
+```gdscript
+m8gd.send_reset_display() -> void:
+```
+> Send the M8 a "reset display" serial command. This will force the M8 to redraw the entire screen.
