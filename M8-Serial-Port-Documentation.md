@@ -129,11 +129,15 @@ Value | Model 01   | Model 02
 1     | Big font   | Bold font
 2     | Unused     | Huge font
 
-#### 0xFE Draw rectangle (12 bytes)
+#### 0xFE Draw rectangle (5, 8, 9, or 12 bytes)
 
 Draw a rectangle on the screen. (0, 0) = top-left pixel.
 
+As of M8 firmware 4.0, these commands can be either 5, 8, 9, or 12 bytes long. Prior to firmware 4.0, commands were always 12 bytes long.
+
 The draw calls may need to be offset by a specific amount depending on the current font mode. See [this code snippet](https://github.com/octoocto/m8gd/blob/c598c109a563413b90cee74eb5f56d2845ed08aa/src/libm8.hpp#L46-L57) for the exact values.
+
+##### 12-byte command
 
 Byte # | Description
 -------|---------------------------
@@ -143,6 +147,39 @@ Byte # | Description
 5,6    | (uint16) width of rect
 7,8    | (uint16) height of rect
 9-11   | (RGB8) color RGB
+
+##### 9-byte command
+
+The 9-byte version of this command omits the color data. In this case, **use the last color** that was used to draw. 
+
+Byte # | Description
+-------|---------------------------
+0      | 0xFE
+1,2    | (uint16) x screen position
+3,4    | (uint16) y screen position
+5,6    | (uint16) width of rect
+7,8    | (uint16) height of rect
+
+##### 8-byte command
+
+The 8-byte version of this command omits the size data. In this case, **assume the size is 1x1**.
+
+Byte # | Description
+-------|---------------------------
+0      | 0xFE
+1,2    | (uint16) x screen position
+3,4    | (uint16) y screen position
+5-7    | (RGB8) color RGB
+
+##### 5-byte command
+
+The 5-byte version of this command omits both the size and color data. In this case, **assume the size is 1x1** and **use the last color** that was used to draw.
+
+Byte # | Description
+-------|---------------------------
+0      | 0xFE
+1,2    | (uint16) x screen position
+3,4    | (uint16) y screen position
 
 #### 0xFD Draw character (12 bytes)
 
