@@ -246,6 +246,18 @@ Byte # | Description
 1      | The note
 2      | The velocity
 
+#### "S" Set theme color (5 bytes)
+Sets a theme color on the M8.
+The index corresponds to the order of the colors shown on the M8 theme screen. For example, index 0 is background color.
+
+Note: depending on the M8's current workload, these commands may be ignored when sent too fast back-to-back. A safe interval between commands that minimizes this is one command per ~30ms.
+
+Byte # | Description
+-------|------------------
+0      | The character "S"
+1      | The index to set.
+2-4    | The color RGB values
+
 #### "E" Enable display (1 byte)
 Send this command to tell the M8 to start sending data.
 
